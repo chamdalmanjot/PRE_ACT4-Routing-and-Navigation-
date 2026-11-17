@@ -1,8 +1,12 @@
 import { Component } from '@angular/core';
+import { Header } from './header/header';
 import { ProfileCard } from './profile-card/profile-card';
+import { Skills } from './skills/skills';
+import { Footer } from './footer/footer';
+import { Proficiency } from './proficiency';
 
 @Component({
-  imports: [ProfileCard],
+  imports: [Header, ProfileCard, Skills, Footer],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -26,10 +30,13 @@ export class App {
     'Graphic Design'
   ];
 
-  techGroups = [
-    { category: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'Angular', 'Vue'] },
-    { category: 'Backend & Database', items: ['PHP', 'MongoDB'] },
-    { category: 'Tools & Design', items: ['Git', 'GitHub', 'VS Code', 'Graphic Design'] }
+  proficiencies: Proficiency[] = [
+    { tool: 'HTML and CSS', level: 'Advanced' },
+    { tool: 'JavaScript', level: 'Intermediate' },
+    { tool: 'TypeScript', level: 'Intermediate' },
+    { tool: 'Angular', level: 'Intermediate' },
+    { tool: 'PHP', level: 'Beginner' },
+    { tool: 'MongoDB', level: 'Beginner' }
   ];
 
   message = 'Welcome to my profile!';
@@ -38,5 +45,9 @@ export class App {
   showMessage() {
     this.clickCount++;
     this.message = `You clicked the button ${this.clickCount} time(s).`;
+  }
+
+  onSkillSelected(skill: string) {
+    this.message = `You selected: ${skill}`;
   }
 }
