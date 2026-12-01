@@ -1,0 +1,104 @@
+<main class="resume">
+  <h1>{{ pageTitle }}</h1>
+  <p class="lead">Each box shows one way Angular connects the class (TypeScript) to the template (HTML).</p>
+
+  <section class="demo">
+    <h2 class="section-title">1. Interpolation &nbsp;<code ngNonBindable>{{ }}</code></h2>
+    <p>This page is called <strong>{{ pageTitle }}</strong>.</p>
+    <p>I am learning {{ skills.length }} skills. The first one is {{ skills[0] }}.</p>
+    <p>Expressions work too: 2 + 3 = {{ 2 + 3 }}.</p>
+    <p>Method calls work as well: my current level is <strong>{{ levelLabel() }}</strong>.</p>
+  </section>
+
+  <section class="demo">
+    <h2 class="section-title">2. Property binding &nbsp;<code>[property]</code></h2>
+    <label for="skillPicker">Pick a skill</label>
+    <select id="skillPicker" [ngModel]="skillName" (ngModelChange)="changeSkill($event)">
+      @for (option of skillOptions; track option) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+
+    <p>Skill: <strong>{{ skillName }}</strong> &mdash; {{ skillLevel }}%</p>
+    <progress [value]="skillLevel" max="100"></progress>
+    <p class="hint">
+      The bar's <code>value</code> and each button's <code>disabled</code> property are bound to <code>skillLevel</code>.
+    </p>
+  </section>
+
+  <section class="demo">
+    <h2 class="section-title">3. Event binding &nbsp;<code>(event)</code></h2>
+    <div class="buttons">
+      <button type="button" (click)="decrease()" [disabled]="skillLevel === 0">&minus; 10%</button>
+      <button type="button" (click)="increase()" [disabled]="skillLevel === 100">+ 10%</button>
+    </div>
+    <p class="hint">Clicking a button calls a method in the class, which changes <code>skillLevel</code>.</p>
+  </section>
+
+  <section class="demo">
+    <h2 class="section-title">4. Class and style binding &nbsp;<code>[class.x] [style.x]</code></h2>
+    <div class="meter">
+      <div
+        class="meter-fill"
+        [style.width.%]="skillLevel"
+        [class.beginner]="skillLevel < 40"
+        [class.intermediate]="skillLevel >= 40 && skillLevel < 70"
+        [class.advanced]="skillLevel >= 70"
+      ></div>
+    </div>
+    <p>
+      <span
+        class="badge"
+        [class.beginner]="skillLevel < 40"
+        [class.intermediate]="skillLevel >= 40 && skillLevel < 70"
+        [class.advanced]="skillLevel >= 70"
+      >{{ levelLabel() }}</span>
+      Use the buttons above and watch the width and color change.
+    </p>
+    <p class="hint">
+      The width uses <code>[style.width.%]</code>. The color changes by switching classes on and off with <code>[class.name]</code>.
+    </p>
+  </section>
+
+  <section class="demo">
+    <h2 class="section-title">5. Two-way binding &nbsp;<code>[(ngModel)]</code></h2>
+    <label for="visitorName">Your name</label>
+    <input id="visitorName" type="text" [(ngModel)]="visitorName" placeholder="Type your name" />
+
+    <label for="visitorMessage">Message</label>
+    <textarea
+      id="visitorMessage"
+      rows="3"
+      [maxlength]="maxLength"
+      [(ngModel)]="visitorMessage"
+      placeholder="Leave a short message"
+    ></textarea>
+    <p class="counter" [class.warn]="visitorMessage.length > maxLength - 20">
+      {{ visitorMessage.length }} / {{ maxLength }} characters
+    </p>
+
+    <div class="preview">
+      <p class="preview-label">Live preview</p>
+      <p><strong>{{ visitorName || 'Your name' }}</strong> says:</p>
+      <p>{{ visitorMessage || 'Your message will appear here.' }}</p>
+    </div>
+
+    <button type="button" class="clear" (click)="clearForm()">Clear</button>
+  </section>
+
+  <section class="demo">
+    <h2 class="section-title">Summary</h2>
+    <table>
+      <thead>
+        <tr><th>Type</th><th>Syntax</th><th>Direction</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Interpolation</td><td><code ngNonBindable>{{ value }}</code></td><td>Class &rarr; template</td></tr>
+        <tr><td>Property binding</td><td><code>[property]="value"</code></td><td>Class &rarr; template</td></tr>
+        <tr><td>Event binding</td><td><code>(event)="method()"</code></td><td>Template &rarr; class</td></tr>
+        <tr><td>Class / style</td><td><code>[class.name]</code>, <code>[style.name]</code></td><td>Class &rarr; template</td></tr>
+        <tr><td>Two-way binding</td><td><code>[(ngModel)]="value"</code></td><td>Both ways</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>

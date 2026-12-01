@@ -1,0 +1,7 @@
+.interaction p {
+  padding: 12px 16px;
+  border-left: 4px solid #1e6fd9;
+  border-radius: 0 8px 8px 0;
+  background: #f4f9ff;
+  color: #13478f;
+}
